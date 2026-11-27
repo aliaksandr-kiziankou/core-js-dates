@@ -241,13 +241,11 @@ function getNextFridayThe13th(date) {
   result.setHours(0, 0, 0, 0);
   result.setDate(result.getDate() + 1);
 
-  while (true) {
-    if (result.getDate() === 13 && result.getDay() === 5) {
-      return result;
-    }
-
+  while (result.getDate() !== 13 || result.getDay() !== 5) {
     result.setDate(result.getDate() + 1);
   }
+
+  return result;
 }
 
 /**
